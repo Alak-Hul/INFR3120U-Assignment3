@@ -6,7 +6,12 @@ let mongoose = require('mongoose');
 
 let Assignment = require('../models/assignment');
 
-
+/* Route for home */
+router.get("/", async(req,res,next)=>{
+    res.render("index", {
+        title:"Home"
+    })
+})
 
 /* Create Operation - Render Form*/
 router.get('/add', async(req,res,next)=>{
@@ -33,7 +38,7 @@ router.post('/add', async (req, res, next) => {
         });
 
         await Assignment.create(newAssignment);
-        res.redirect('/');
+        res.redirect('/list');
     } catch (err) {
         console.error(err);
         res.render('assignment/add', {
@@ -45,18 +50,18 @@ router.post('/add', async (req, res, next) => {
 
 
 /* Read Operation */
-router.get('/',async(req,res,next) => {
+router.get('/list',async(req,res,next) => {
     try{
 
         const assignments = await Assignment.find({});
-        res.render('index', {
+        res.render('assignment/list', {
             title: 'Assignments',
             assignments: assignments
         });
     }
     catch(err){
         console.log(err);
-        res.render('index',{
+        res.render('assignment/list',{
             error:'Error on Server'
         })
     }
@@ -73,17 +78,17 @@ router.get('/edit/completed/:id', async (req, res, next) => {
             await assignment.save();
         }
 
-        res.redirect('/');
+        res.redirect('/list');
     } catch (err) {
     console.error(err);
-    res.redirect('/');
+    res.redirect('/list');
     }
 });
 /* Delete Operation */
 router.get('/delete/:id', async (req, res, next) => {
     try {
         await Assignment.findByIdAndDelete(req.params.id);
-        res.redirect('/');
+        res.redirect('/list');
     } catch (err) {
         console.error(err);
         res.render('index', {

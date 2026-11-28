@@ -1,15 +1,11 @@
 <%- include('partials/header') %>
 
-<main class="container my-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1><%= title %></h1>
-        <a href="/add" class="btn btn-primary">Add Assignment</a>
-    </div>
-
-    <!-- Your Bootstrap table goes here -->
-    <%- include('assignment/list') %>
-
-
+<main class="container text-center my-5 py-5">
+    <h1 class="display-4 fw-bold">Assignment Tracker</h1>
+    <p class="lead text-muted mb-4">
+        Keep track of your courses, due dates, and completion status in one place.
+    </p>
+    <a href="/assignments" class="btn btn-primary btn-lg me-2">View Assignments</a>
 </main>
 
 <%- include('partials/footer') %>

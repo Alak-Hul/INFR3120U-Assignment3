@@ -1,0 +1,48 @@
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Assignment Name</th>
+                <th>Course</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (assignments && assignments.length > 0) { %>
+                <% assignments.forEach(assignment => { %>
+                    <tr>
+                        <td class="fw-semibold"><%= assignment.title %></td>
+                        <td><%= assignment.course %></td>
+                        <td><%= assignment.dueDate %></td>
+                        <td>
+                            <!-- Color-coded badge based on completion status using bootstrap styling -->
+                            <% if (assignment.status === 'Completed') { %>
+                                <span class="badge bg-success">Completed</span>
+                            <% } else if (assignment.status === 'Incomplete') { %>
+                                <span class="badge bg-warning text-dark">Incomplete</span>
+                            <% } %>
+                        </td>
+                        <td class="text-end">
+                            <a href="/edit/completed/<%= assignment._id %>" class="btn btn-sm btn-warning me-1">
+                                Mark as <%= assignment.status === "Completed" ? "Incomplete" : "Complete" %>
+                            </a>
+                            <a href="/delete/<%= assignment._id %>" 
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('Are you sure you want to delete this assignment?');">
+                               Delete
+                            </a>
+                        </td>
+                    </tr>
+                <% }) %>
+            <% } else { %>
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">
+                        No assignments found. Click "Add Assignment" to create one.
+                    </td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</div>

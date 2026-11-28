@@ -1,15 +1,18 @@
 #!/usr/bin/env node
 
+require('dotenv').config(); //loads .env variables before anyhting else
+
+
 /**
  * Module dependencies.
  */
 
-var app = require('../app');
+var app = require('./config/app');
 var debug = require('debug')('crud-assignment:server');
 var http = require('http');
 
 /**
- * Get port from environment and store in Express.
+ * Get porrequire('dotenv').config();t from environment and store in Express.
  */
 
 var port = normalizePort(process.env.PORT || '3000');

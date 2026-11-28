@@ -1,11 +1,13 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-  </body>
-</html>
+<%- include('partials/header') %>
+
+<main class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><%= title %></h1>
+        <a href="/assignments/add" class="btn btn-primary">Add Assignment</a>
+    </div>
+
+    <!-- Your Bootstrap table goes here -->
+
+</main>
+
+<%- include('partials/footer') %>
